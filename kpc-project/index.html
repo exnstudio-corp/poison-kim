@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KIM | Poison Ivy — Toxic Brilliance. Engineered to Infect.</title>
+  <meta name="description" content="KIM Poison Ivy — Bio-tech personal brand platform. Home of the Toxin Mixer game and the KPC (Kim Poison Club) membership system.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="KIM | Poison Ivy — Toxic Brilliance">
+  <meta property="og:description" content="Toxic Brilliance. Engineered to Infect. Play Toxin Mixer and join the KPC Club.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://exn-studio.netlify.app">
+  <meta property="og:image" content="assets/images/og-image.png">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KIM | Poison Ivy">
+  <meta name="twitter:description" content="Toxic Brilliance. Engineered to Infect.">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "KIM Poison Ivy",
+    "url": "https://exn-studio.netlify.app",
+    "description": "Bio-tech personal brand platform with the Toxin Mixer game and KPC Club membership.",
+    "creator": {
+      "@type": "Organization",
+      "name": "EXN Studio",
+      "url": "https://exn-studio.netlify.app"
+    }
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- ── TOAST CONTAINER ── -->
+<div id="toast-container"></div>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-logo">
+      <img src="assets/images/logo-kpc.png" alt="KPC Logo" onerror="this.style.display='none'">
+      <div class="nav-logo-text">KIM<span>POISON IVY · KPC</span></div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#hero" class="active">Home</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="game.html">Game</a></li>
+      <li><a href="club.html" class="nav-cta">KPC Club</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="nav-mobile-panel" id="nav-mobile-panel">
+  <a href="#hero">Home</a>
+  <a href="#blog">Blog</a>
+  <a href="game.html">Game</a>
+  <a href="club.html">KPC Club</a>
+  <a href="#about">About</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════
+     HERO
+     ══════════════════════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-scan-line"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+
+      <!-- Left: Text -->
+      <div class="hero-left">
+        <div class="hero-eyebrow">BIO-TECH PLATFORM v2.0</div>
+        <h1 class="hero-title">
+          TOXIC<br>
+          <span class="line-accent">BRILLIANCE.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Engineered to <span class="hl">Infect.</span><br>
+          Mix. React. Survive.<br>
+          <span style="color: var(--text-dim);">Synthesize your toxins — Join the Lab.</span>
+        </p>
+        <div class="hero-ctas">
+          <a href="game.html" class="btn btn-solid">
+            <ion-icon name="flask-outline"></ion-icon>
+            Enter Lab
+          </a>
+          <a id="hero-join-btn" class="btn btn-ghost" href="club.html">
+            <ion-icon name="shield-outline"></ion-icon>
+            Join KPC
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: Logo -->
+      <div class="hero-right" data-reveal="200">
+        <div class="hero-logo-wrap">
+          <div class="hero-corner tl"></div>
+          <div class="hero-corner tr"></div>
+          <div class="hero-corner bl"></div>
+          <div class="hero-corner br"></div>
+          <img
+            src="assets/images/logo-poison-ivy.png"
+            alt="Poison Ivy Kim"
+            class="hero-logo-img"
+            onerror="this.src=''; this.style.display='flex'; this.outerHTML='<div style=\'width:240px;height:240px;border:2px solid #00ff9d;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Orbitron,monospace;color:#00ff9d;font-size:1.4rem;font-weight:900;letter-spacing:0.1em;\'>KIM</div>'"
+          >
+        </div>
+      </div>
+
+    </div><!-- /hero-content -->
+  </div>
+
+  <div class="hero-warning">⚠ WARNING: HIGHLY ADDICTIVE ⚠</div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     BLOG
+     ══════════════════════════════════════════════════════════════ -->
+<section id="blog" class="section-pad">
+  <div class="container">
+    <div class="section-header" data-reveal>
+      <div class="eyebrow">// LAB NOTES</div>
+      <h2>Transmissions</h2>
+      <div class="divider"></div>
+      <p>Dispatches from the toxin lab. Stay infected. Stay ahead.</p>
+    </div>
+
+    <div class="blog-grid">
+
+      <!-- Card 1 -->
+      <article class="blog-card" data-reveal="0">
+        <div class="blog-card-img">
+          <img src="assets/images/blog-1.jpg" alt="Toxin Synthesis" onerror="this.parentElement.textContent='[ IMG_01 ]'">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Synthesis</span>
+            <span>MAY 2025</span>
+          </div>
+          <h3 class="blog-card-title">The Science of Toxin Mixing</h3>
+          <p class="blog-card-excerpt">Every formula begins with chaos. Learn how the six core toxins were engineered for maximum reaction yield in the lab.</p>
+          <div class="blog-card-full">
+            <p>The six toxins of the KPC lab — Vireo, Venom, Corrosive, Necrox, Plasma, and Acidum — each carry unique molecular weights and reaction profiles. Combining three or more of the same type triggers a synthesis cascade: energy is released, the chain propagates, and your score multiplies.</p>
+            <p>Mastering chain reactions is the key to climbing the leaderboard. A single well-placed swap can trigger 4, 5, even 6 consecutive reactions — turning a quiet board into a toxic firestorm.</p>
+          </div>
+          <button class="btn-read-more">
+            <span class="text">Read more</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="blog-card" data-reveal="100">
+        <div class="blog-card-img">
+          <img src="assets/images/blog-2.jpg" alt="KPC Club" onerror="this.parentElement.textContent='[ IMG_02 ]'">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Membership</span>
+            <span>APR 2025</span>
+          </div>
+          <h3 class="blog-card-title">What it Means to be KPC</h3>
+          <p class="blog-card-excerpt">The Kim Poison Club is not for everyone. It requires proof of synthesis — five confirmed lab victories before the gates open.</p>
+          <div class="blog-card-full">
+            <p>Membership isn't given — it's earned. Complete five full toxin synthesis rounds in the Toxin Mixer lab, and the KPC Club gates will unlock. You'll receive a custom-generated membership card bearing your name, your unique ID, and your status.</p>
+            <p>The card is downloadable, shareable, and completely personalized. Upload your own photo, generate a new member ID, and claim your place in the toxic elite.</p>
+          </div>
+          <button class="btn-read-more">
+            <span class="text">Read more</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="blog-card" data-reveal="200">
+        <div class="blog-card-img">
+          <img src="assets/images/blog-3.jpg" alt="Toxic Brilliance" onerror="this.parentElement.textContent='[ IMG_03 ]'">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-meta">
+            <span class="blog-card-tag">Identity</span>
+            <span>MAR 2025</span>
+          </div>
+          <h3 class="blog-card-title">Toxic Brilliance as a Philosophy</h3>
+          <p class="blog-card-excerpt">The ivy grows where it wants. It coats walls, cracks concrete, and poisons anything that tries to contain it. So does KIM.</p>
+          <div class="blog-card-full">
+            <p>Poison Ivy Kim is more than a brand — it's a philosophy of unstoppable creative force. Like the plant itself, KIM spreads through culture, taking root in music, design, gaming, and fashion. The bio-tech aesthetic isn't decoration; it's DNA.</p>
+            <p>Toxic Brilliance means using what others fear as your greatest strength. The lab is open. The synthesis continues. Infect everything you touch.</p>
+          </div>
+          <button class="btn-read-more">
+            <span class="text">Read more</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </article>
+
+    </div><!-- /blog-grid -->
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     GAME CTA
+     ══════════════════════════════════════════════════════════════ -->
+<section id="game-cta" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 80px 0;">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;" data-reveal>
+
+      <div>
+        <div class="eyebrow" style="font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin-bottom: 16px;">// TOXIN MIXER</div>
+        <h2 style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1; margin-bottom: 16px;">
+          TOXIN<br><span style="color: var(--accent);">RUSH</span>
+        </h2>
+        <p style="color: var(--text-sec); margin-bottom: 12px; font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.1em; line-height: 1.8;">MIX TOXINS. DODGE DANGERS. SURVIVE.</p>
+        <p style="color: var(--text-sec); margin-bottom: 32px; font-size: 0.95rem; line-height: 1.7;">8×8 match-3 grid. 30 seconds per round. 5 rounds to victory. Chain reactions multiply your score. Win 5 rounds to unlock the KPC Club.</p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="game.html" class="btn btn-solid">
+            <ion-icon name="play-outline"></ion-icon>
+            Play Now
+          </a>
+          <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+            <div>
+              <div style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 900; color: var(--accent);" id="home-highscore">—</div>
+              <div style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase;">Your Best</div>
+            </div>
+            <div>
+              <div style="font-family: var(--font-display); font-size: 1.1rem; font-weight: 900; color: var(--accent);" id="home-wins">—</div>
+              <div style="font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase;">Wins</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px;">
+        <div style="border: 1px solid var(--border); padding: 16px 20px; background: var(--surface2);">
+          <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;">HOW TO PLAY</div>
+          <ul style="font-size: 0.875rem; color: var(--text-sec); line-height: 2; font-family: var(--font-mono); font-size: 0.75rem;">
+            <li>◈ Click a toxin tile to select it</li>
+            <li>◈ Click an adjacent tile to swap</li>
+            <li>◈ Match 3+ of the same toxin to synthesize</li>
+            <li>◈ Chain reactions = score multiplier</li>
+            <li>◈ Win 5 rounds to unlock KPC Club</li>
+          </ul>
+        </div>
+        <div style="border: 1px solid var(--accent-dark); padding: 16px 20px; background: var(--accent-dark);">
+          <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px;">TOXIN TYPES</div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #00ff9d;">◈ VIREO</div>
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #a855f7;">⬡ VENOM</div>
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #3b82f6;">◇ CORROSIVE</div>
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #f97316;">△ NECROX</div>
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #ec4899;">✦ PLASMA</div>
+            <div style="font-family: var(--font-mono); font-size: 0.7rem; color: #eab308;">◉ ACIDUM</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     ABOUT
+     ══════════════════════════════════════════════════════════════ -->
+<section id="about" class="section-pad">
+  <div class="container">
+    <div class="about-grid">
+
+      <div class="about-img-wrap" data-reveal>
+        <div class="about-logo-display">
+          <div class="corner tl"></div>
+          <div class="corner tr"></div>
+          <div class="corner bl"></div>
+          <div class="corner br"></div>
+          <img src="assets/images/logo-kpc.png" alt="KPC" onerror="this.outerHTML='<div style=\'font-family:Orbitron,monospace;font-size:4rem;font-weight:900;color:#00ff9d;\'>KPC</div>'">
+        </div>
+      </div>
+
+      <div data-reveal="150">
+        <div class="eyebrow" style="font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin-bottom: 16px;">// ABOUT KIM</div>
+        <h2 style="font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 20px;">POISON IVY<br><span style="color: var(--accent);">KIM</span></h2>
+        <div class="divider"></div>
+        <p class="about-bio" style="margin-top: 20px;">The lab is always open. KIM is a bio-tech creative entity engineered at the intersection of music, design, and digital culture. Like the plant, the brand grows without asking permission — coating every surface, cracking every wall.</p>
+        <p class="about-bio">The KPC (Kim Poison Club) is the inner circle — a membership-gated collective of those who've proven their synthesis ability in the Toxin Mixer lab.</p>
+
+        <div class="about-specs">
+          <div class="about-spec-row">
+            <span class="key">// SYSTEM</span>
+            <span class="val">KPC v2.0</span>
+          </div>
+          <div class="about-spec-row">
+            <span class="key">// GENRE</span>
+            <span class="val">BIO-TECH CREATIVE</span>
+          </div>
+          <div class="about-spec-row">
+            <span class="key">// STATUS</span>
+            <span class="val">ACTIVE · INFECTING</span>
+          </div>
+          <div class="about-spec-row">
+            <span class="key">// STUDIO</span>
+            <span class="val">EXN STUDIO</span>
+          </div>
+        </div>
+
+        <a href="game.html" class="btn btn-solid">Enter the Lab →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════════
+     FOOTER
+     ══════════════════════════════════════════════════════════════ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom: 16px;">
+          <img src="assets/images/logo-kpc.png" alt="KPC" style="height: 40px; width: 40px; object-fit: contain;" onerror="this.style.display='none'">
+          <div class="nav-logo-text">KIM<span>POISON IVY · KPC</span></div>
+        </div>
+        <p>Toxic Brilliance. Engineered to Infect.<br>A bio-tech creative platform by EXN Studio.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#blog">Blog</a></li>
+          <li><a href="game.html">Toxin Mixer</a></li>
+          <li><a href="club.html">KPC Club</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#" data-modal="modal-privacy">Privacy Policy</a></li>
+          <li><a href="#" data-modal="modal-terms">Terms of Service</a></li>
+        </ul>
+        <h4 style="margin-top: 20px;">Contact</h4>
+        <ul>
+          <li><a href="https://exn-studio.netlify.app" target="_blank" rel="noopener">EXN Studio</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>Created by <a href="https://exn-studio.netlify.app" target="_blank" rel="noopener">EXN STUDIO</a> · exn-studio.netlify.app</span>
+      <span style="color: var(--accent);">◈ TOXIC BRILLIANCE. ENGINEERED TO INFECT.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════════
+     MODALS
+     ══════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-privacy">
+  <div class="modal-box">
+    <button class="modal-close">✕</button>
+    <h3>Privacy Policy</h3>
+    <p>Last updated: May 2025</p>
+    <p>KIM / KPC does not collect or store personal data on external servers. All data (game progress, member names, member IDs) is stored locally in your browser using localStorage and is never transmitted to third-party servers.</p>
+    <p>Photo uploads are processed entirely client-side and are never uploaded or stored remotely. The photo data remains in your browser session only.</p>
+    <p>We do not use cookies, tracking pixels, or analytics services that identify individual users.</p>
+    <p>For questions regarding this policy, contact EXN Studio via exn-studio.netlify.app.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-terms">
+  <div class="modal-box">
+    <button class="modal-close">✕</button>
+    <h3>Terms of Service</h3>
+    <p>Last updated: May 2025</p>
+    <p>By accessing and using this platform, you agree to these terms. This platform is provided for entertainment and personal branding purposes.</p>
+    <p>The Toxin Mixer game, KPC Club membership system, and all associated content are the intellectual property of KIM / EXN Studio. Unauthorized reproduction or redistribution is prohibited.</p>
+    <p>Generated membership cards are for personal use only. KPC membership is a digital loyalty concept and carries no monetary value or legal entitlements.</p>
+    <p>EXN Studio reserves the right to modify or discontinue this platform at any time without notice.</p>
+  </div>
+</div>
+
+<script src="assets/js/main.js"></script>
+<script>
+  // Update homepage stats from localStorage
+  document.addEventListener('DOMContentLoaded', () => {
+    const hs = parseInt(localStorage.getItem('kpc_highscore') || '0');
+    const w = parseInt(localStorage.getItem('kpc_wins') || '0');
+    const hsEl = document.getElementById('home-highscore');
+    const wEl = document.getElementById('home-wins');
+    if (hsEl) hsEl.textContent = hs > 0 ? hs.toLocaleString() : '—';
+    if (wEl) wEl.textContent = w > 0 ? `${w} / 5` : '0 / 5';
+  });
+</script>
+</body>
+</html>

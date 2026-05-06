@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://exn-studio.netlify.app/sitemap.xml

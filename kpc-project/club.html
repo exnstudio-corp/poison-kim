@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KPC Club | KIM Poison Ivy — Membership Card</title>
+  <meta name="description" content="KPC Club — Kim Poison Club membership card generator. Unlock by winning 5 Toxin Mixer rounds. Download your custom KPC membership card.">
+
+  <meta property="og:title" content="KPC Club — Kim Poison Club">
+  <meta property="og:description" content="Toxic Brilliance. Engineered to Infect. Earn your KPC membership.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <!-- html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- ── LOCK OVERLAY ── -->
+<div id="club-lock-overlay" style="display: none;">
+  <div class="club-lock-box">
+    <span class="lock-icon">
+      <ion-icon name="lock-closed-outline"></ion-icon>
+    </span>
+    <h2>ACCESS RESTRICTED</h2>
+    <p>KPC Club is locked. Complete <strong style="color: var(--accent);">5 toxin synthesis rounds</strong> in the Toxin Mixer lab to unlock your membership.</p>
+
+    <div class="lock-progress-wrap">
+      <div class="lock-progress-label">Synthesis Progress</div>
+      <div class="lock-progress-track">
+        <div class="lock-progress-fill" id="lock-progress-fill" style="width: 0%;"></div>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-sec); margin-top: 6px; text-align: right;" id="lock-progress-text">0 / 5 SYNTHESES COMPLETE</div>
+    </div>
+
+    <button class="btn btn-solid" id="btn-go-game" style="width: 100%; justify-content: center; margin-top: 8px;">
+      <ion-icon name="flask-outline"></ion-icon>
+      Enter Toxin Lab
+    </button>
+  </div>
+</div>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-logo">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px;">
+        <img src="assets/images/logo-kpc.png" alt="KPC" style="height: 44px; width: 44px; object-fit: contain;" onerror="this.style.display='none'">
+        <div class="nav-logo-text">KIM<span>POISON IVY · KPC</span></div>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#blog">Blog</a></li>
+      <li><a href="game.html">Game</a></li>
+      <li><a href="club.html" class="nav-cta active">KPC Club</a></li>
+      <li><a href="index.html#about">About</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile-panel" id="nav-mobile-panel">
+  <a href="index.html">Home</a>
+  <a href="index.html#blog">Blog</a>
+  <a href="game.html">Game</a>
+  <a href="club.html">KPC Club</a>
+  <a href="index.html#about">About</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div id="club-page">
+
+  <!-- Club Hero -->
+  <div class="club-hero">
+    <div class="container">
+      <div class="eyebrow" style="font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--accent); text-transform: uppercase; margin-bottom: 12px;">// KPC SYSTEM</div>
+      <h1>KIM <span>POISON</span> CLUB</h1>
+      <p>MEMBERSHIP CARD GENERATOR · TOXIC BRILLIANCE CERTIFIED</p>
+    </div>
+  </div>
+
+  <!-- Card Builder -->
+  <div class="card-builder-wrap">
+    <div class="container">
+      <div class="card-builder-grid">
+
+        <!-- LEFT: Form -->
+        <div class="card-form-section">
+          <h3>// Member Details</h3>
+
+          <div class="form-group">
+            <label for="input-name">Member Name</label>
+            <input type="text" id="input-name" placeholder="Enter your name" maxlength="30">
+          </div>
+
+          <div class="form-group">
+            <label>Member ID</label>
+            <input type="text" id="display-id" readonly style="color: var(--accent); cursor: not-allowed;" placeholder="KPC-XXXX-XXXX-XXXX">
+          </div>
+
+          <div class="form-group">
+            <label for="photo-upload">Member Photo <span style="color: var(--text-dim);">(max 500KB)</span></label>
+            <input type="file" id="photo-upload" accept="image/*">
+            <div class="hint">JPG, PNG, GIF — displayed on card</div>
+          </div>
+
+          <div class="card-actions">
+            <button class="btn btn-solid" id="btn-download-card">
+              <ion-icon name="download-outline"></ion-icon>
+              Download PNG
+            </button>
+            <button class="btn btn-ghost" id="btn-share-card">
+              <ion-icon name="share-outline"></ion-icon>
+              Copy Link
+            </button>
+            <button class="btn btn-ghost" id="btn-regen-id" title="Generate new Member ID" style="flex: none; padding: 12px 14px;">
+              <ion-icon name="refresh-outline"></ion-icon>
+            </button>
+          </div>
+
+          <!-- Info block -->
+          <div style="margin-top: 24px; border: 1px solid var(--border); padding: 16px; background: var(--surface2);">
+            <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 10px;">// KPC PERKS</div>
+            <ul style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-sec); line-height: 2;">
+              <li>◈ Custom generated member ID</li>
+              <li>◈ Downloadable membership card</li>
+              <li>◈ Shareable KPC profile link</li>
+              <li>◈ Bio-tech certified status</li>
+              <li>◈ Toxic Brilliance recognition</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- RIGHT: Card Preview -->
+        <div class="card-preview-section">
+          <div class="card-preview-label">MEMBERSHIP CARD PREVIEW</div>
+
+          <!-- THE CARD — matches reference image layout -->
+          <div id="membership-card">
+
+            <!-- Left: Logo section -->
+            <div class="card-left">
+              <img
+                src="assets/images/logo-kpc.png"
+                alt="KPC"
+                class="card-kpc-logo"
+                onerror="this.outerHTML='<div style=\'font-family:Orbitron,monospace;font-size:2rem;font-weight:900;color:#00ff9d;text-align:center;\'>KPC</div>'"
+              >
+              <div>
+                <div class="card-biohazard">☣</div>
+                <div style="font-family: var(--font-mono); font-size: 0.5rem; color: #00ff9d44; letter-spacing: 0.08em; text-align: center; margin-top: 4px;">TOXIC</div>
+              </div>
+              <div class="card-tagline">
+                «« TOXIC BRILLIANCE. ENGINEERED TO INFECT. »»
+              </div>
+            </div>
+
+            <!-- Center: Member info -->
+            <div class="card-center">
+              <div class="card-header-line">
+                <div class="card-brand">KIM POISON CLUB</div>
+                <div class="card-title-text">MEMBERSHIP CARD</div>
+              </div>
+
+              <div class="card-fields">
+                <div class="card-field">
+                  <div class="card-field-icon">👤</div>
+                  <div class="card-field-content">
+                    <div class="card-field-label">Member Name</div>
+                    <div class="card-field-value" id="card-name">MEMBER NAME</div>
+                  </div>
+                </div>
+
+                <div class="card-field">
+                  <div class="card-field-icon">◈</div>
+                  <div class="card-field-content">
+                    <div class="card-field-label">Member ID</div>
+                    <div class="card-field-value" id="card-id">KPC-XXXX-XXXX-XXXX</div>
+                  </div>
+                </div>
+
+                <div class="card-field">
+                  <div class="card-field-icon">★</div>
+                  <div class="card-field-content">
+                    <div class="card-field-label">Member Status</div>
+                    <div class="card-field-value status">KPC MEMBER</div>
+                  </div>
+                </div>
+
+                <div class="card-field">
+                  <div class="card-field-icon">⧖</div>
+                  <div class="card-field-content">
+                    <div class="card-field-label">Joined</div>
+                    <div class="card-field-value" id="card-joined">—</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-footer-bar">
+                <span class="card-footer-arrow">«««</span>
+                <span class="card-footer-text">TOXIC BRILLIANCE. ENGINEERED TO INFECT.</span>
+                <span class="card-footer-arrow">»»»</span>
+              </div>
+            </div>
+
+            <!-- Right: Photo + Barcode -->
+            <div class="card-right">
+              <div class="card-photo-frame">
+                <div class="corner tl"></div>
+                <div class="corner tr"></div>
+                <div class="corner bl"></div>
+                <div class="corner br"></div>
+                <div id="card-photo-inner">
+                  <div class="card-photo-placeholder">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                      <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                    <span>UPLOAD<br>PHOTO<br>(&lt;500KB)</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card-barcode">
+                <div class="card-barcode-lines">
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="card-barcode-text">KPC MEMBER</div>
+              </div>
+            </div>
+
+          </div><!-- /membership-card -->
+
+          <!-- Info note -->
+          <div style="margin-top: 12px; font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-dim); letter-spacing: 0.06em; line-height: 1.6;">
+            ◈ Fill in your name and upload a photo, then download as PNG.<br>
+            ◈ Your data stays in your browser only — never sent to any server.
+          </div>
+        </div>
+
+      </div><!-- /card-builder-grid -->
+    </div>
+  </div>
+
+</div><!-- /club-page -->
+
+<!-- ── FOOTER ── -->
+<footer id="footer" style="margin-top: 0;">
+  <div class="container">
+    <div class="footer-bottom" style="padding: 24px 0;">
+      <span>Created by <a href="https://exn-studio.netlify.app" target="_blank" rel="noopener">EXN STUDIO</a> · exn-studio.netlify.app</span>
+      <span style="color: var(--accent);">◈ TOXIC BRILLIANCE. ENGINEERED TO INFECT.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/club.js"></script>
+<script>
+  // Sync member ID display field
+  document.addEventListener('DOMContentLoaded', () => {
+    const displayID = document.getElementById('display-id');
+    const updateDisplay = () => {
+      const id = localStorage.getItem('kpc_member_id') || '—';
+      if (displayID) displayID.value = id;
+    };
+    updateDisplay();
+    // Re-run after club.js initializes
+    setTimeout(updateDisplay, 200);
+
+    // Patch regen to also update display input
+    const origRegen = document.getElementById('btn-regen-id');
+    if (origRegen) {
+      origRegen.addEventListener('click', () => {
+        setTimeout(updateDisplay, 50);
+      });
+    }
+  });
+</script>
+</body>
+</html>

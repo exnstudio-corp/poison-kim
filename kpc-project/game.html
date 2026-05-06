@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toxin Mixer | KIM Poison Ivy — Mix. React. Survive.</title>
+  <meta name="description" content="Play Toxin Mixer — the KIM Poison Ivy match-3 game. Mix toxins, chain reactions, and survive 5 rounds to unlock KPC Club membership.">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Toxin Mixer — KIM Poison Ivy">
+  <meta property="og:description" content="Mix. React. Survive. Win 5 rounds to unlock KPC Club.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<!-- ── NAVBAR ── -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-logo">
+      <a href="index.html" style="display: flex; align-items: center; gap: 12px;">
+        <img src="assets/images/logo-kpc.png" alt="KPC" style="height: 44px; width: 44px; object-fit: contain;" onerror="this.style.display='none'">
+        <div class="nav-logo-text">KIM<span>POISON IVY · KPC</span></div>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#blog">Blog</a></li>
+      <li><a href="game.html" class="active">Game</a></li>
+      <li><a href="club.html" class="nav-cta">KPC Club</a></li>
+      <li><a href="index.html#about">About</a></li>
+    </ul>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="nav-mobile-panel" id="nav-mobile-panel">
+  <a href="index.html">Home</a>
+  <a href="index.html#blog">Blog</a>
+  <a href="game.html">Game</a>
+  <a href="club.html">KPC Club</a>
+  <a href="index.html#about">About</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════════ -->
+<div id="game-page">
+
+  <!-- Game Hero Header -->
+  <div class="game-hero">
+    <div class="container">
+      <div class="game-hero-inner">
+        <div class="game-hero-text">
+          <h1>TOXIN <span>MIXER</span></h1>
+          <p>Mix Toxins · Dodge Dangers · Survive</p>
+        </div>
+        <div class="game-meta-badges">
+          <div class="game-badge">8×8 GRID</div>
+          <div class="game-badge"><span id="hud-round-badge">— / 5</span> ROUNDS</div>
+          <div class="game-badge"><span id="hud-score-badge">0</span> PTS</div>
+          <div class="game-badge">WINS: <span id="hud-wins-badge">0</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Layout -->
+  <div class="container">
+    <div class="game-layout">
+
+      <!-- LEFT PANEL -->
+      <div class="game-panel">
+        <h3>// STATUS</h3>
+
+        <div class="game-hud">
+          <!-- Score -->
+          <div class="hud-row">
+            <span class="hud-label">Score</span>
+            <span class="hud-value" id="hud-score">0</span>
+          </div>
+
+          <!-- Timer -->
+          <div class="hud-bar-wrap">
+            <div class="hud-bar-label">
+              <span>Timer</span>
+              <span id="hud-timer">30</span>s
+            </div>
+            <div class="hud-bar-track">
+              <div class="hud-bar-fill" id="hud-timer-bar" style="width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- Round -->
+          <div class="hud-row">
+            <span class="hud-label">Round</span>
+            <span class="hud-value" id="hud-round">1 / 5</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <h3>// STATS</h3>
+          <div class="game-stat-row"><span class="key">HIGH SCORE</span><span class="val" id="hud-highscore">0</span></div>
+          <div class="game-stat-row"><span class="key">TOTAL MATCHES</span><span class="val" id="hud-matches">0</span></div>
+          <div class="game-stat-row"><span class="key">KPC STATUS</span><span class="val" id="kpc-lock-status">—</span></div>
+        </div>
+
+        <!-- Toxin synthesis progress -->
+        <div style="margin-top: 20px;">
+          <h3>// SYNTHESIS</h3>
+          <div class="hud-bar-wrap">
+            <div class="hud-bar-label">
+              <span>Toxin Wins</span>
+              <span id="hud-wins">0 / 5</span>
+            </div>
+            <div class="hud-bar-track">
+              <div class="hud-bar-fill" id="hud-wins-bar" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div style="margin-top: 20px;">
+          <h3>// CONTROLS</h3>
+          <div class="game-controls">
+            <button class="btn btn-solid" id="btn-start">
+              <ion-icon name="play-outline"></ion-icon> Start
+            </button>
+            <button class="btn btn-ghost" id="btn-quit">
+              <ion-icon name="stop-outline"></ion-icon> Quit
+            </button>
+          </div>
+          <div class="game-controls" style="margin-top: 8px;">
+            <button class="btn btn-ghost" id="btn-toggle-sfx" style="width: 100%; justify-content: center;">
+              SFX: ON
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CENTER: Canvas -->
+      <div class="game-canvas-wrap" style="position: relative;">
+        <canvas id="gameCanvas" width="448" height="448" style="width: 100%; max-width: 448px; border: 1px solid var(--accent); cursor: crosshair;"></canvas>
+
+        <!-- Game Over Overlay -->
+        <div id="game-overlay" style="display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; flex-direction: column; gap: 16px;">
+          <div class="game-overlay-box">
+            <h2 id="overlay-title">SYNTHESIS COMPLETE</h2>
+            <p id="overlay-msg">All 5 rounds survived.</p>
+            <div id="overlay-score" style="font-family: var(--font-display); font-size: 1.2rem; font-weight: 900; color: var(--accent); margin-bottom: 20px;">SCORE: 0</div>
+            <button class="btn btn-solid" id="btn-restart" style="width: 100%; justify-content: center;">
+              <ion-icon name="refresh-outline"></ion-icon> Play Again
+            </button>
+          </div>
+          <a href="club.html" class="btn btn-ghost" style="font-size: 0.68rem;">View KPC Club →</a>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="game-panel">
+        <h3>// TOXINS</h3>
+        <div class="toxin-legend">
+          <div class="toxin-item"><div class="toxin-swatch" style="background: #00ff9d22; border-color: #00ff9d;"></div>Vireo</div>
+          <div class="toxin-item"><div class="toxin-swatch" style="background: #a855f722; border-color: #a855f7;"></div>Venom</div>
+          <div class="toxin-item"><div class="toxin-swatch" style="background: #3b82f622; border-color: #3b82f6;"></div>Corrosive</div>
+          <div class="toxin-item"><div class="toxin-swatch" style="background: #f9731622; border-color: #f97316;"></div>Necrox</div>
+          <div class="toxin-item"><div class="toxin-swatch" style="background: #ec489922; border-color: #ec4899;"></div>Plasma</div>
+          <div class="toxin-item"><div class="toxin-swatch" style="background: #eab30822; border-color: #eab308;"></div>Acidum</div>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <h3>// HOW TO PLAY</h3>
+          <div style="font-family: var(--font-mono); font-size: 0.65rem; color: var(--text-sec); line-height: 2; letter-spacing: 0.04em;">
+            <p>◈ Click tile to SELECT</p>
+            <p>◈ Click adjacent to SWAP</p>
+            <p>◈ Match 3+ to SYNTHESIZE</p>
+            <p>◈ Chain = SCORE MULTIPLIER</p>
+            <p>◈ 30s per round</p>
+            <p>◈ Survive 5 rounds to WIN</p>
+            <p>◈ Win 5 games to unlock<br>&nbsp;&nbsp;&nbsp;<span style="color: var(--accent);">KPC CLUB</span></p>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+          <h3>// SCORING</h3>
+          <div class="game-stat-row"><span class="key">PER TILE</span><span class="val">50 pts</span></div>
+          <div class="game-stat-row"><span class="key">CHAIN x2</span><span class="val">×2 mult</span></div>
+          <div class="game-stat-row"><span class="key">CHAIN x3</span><span class="val">×3 mult</span></div>
+          <div class="game-stat-row"><span class="key">CHAIN x4+</span><span class="val">×4+ mult</span></div>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <a href="club.html" class="btn btn-ghost" style="width: 100%; justify-content: center; font-size: 0.65rem;">
+            <ion-icon name="shield-outline"></ion-icon>
+            KPC Club
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /game-layout -->
+  </div><!-- /container -->
+
+</div><!-- /game-page -->
+
+<!-- ── FOOTER ── -->
+<footer id="footer" style="margin-top: 0;">
+  <div class="container">
+    <div class="footer-bottom" style="padding: 24px 0;">
+      <span>Created by <a href="https://exn-studio.netlify.app" target="_blank" rel="noopener">EXN STUDIO</a> · exn-studio.netlify.app</span>
+      <span style="color: var(--accent);">◈ MIX. REACT. SURVIVE.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/game.js"></script>
+<script>
+  // Sync badge HUD with game HUD
+  const syncBadges = () => {
+    const s = document.getElementById('hud-score')?.textContent;
+    const r = document.getElementById('hud-round')?.textContent;
+    const w = document.getElementById('hud-wins')?.textContent;
+    if (s) document.getElementById('hud-score-badge').textContent = s;
+    if (r) document.getElementById('hud-round-badge').textContent = r;
+    if (w) document.getElementById('hud-wins-badge').textContent = w.split(' ')[0];
+  };
+  setInterval(syncBadges, 500);
+</script>
+</body>
+</html>
